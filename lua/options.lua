@@ -26,16 +26,14 @@ opt.smartcase = true
 -- Windows
 opt.splitright = true
 opt.splitbelow = true
-
--- Indent guides 
--- opt.list = true
--- opt.listchars = { leadmultispace = '│   ' }
+opt.winborder = 'rounded'
+-- opt.winblend = 5
 
 -- System clipboard used by the y, x and P mappings.
 opt.clipboard = 'unnamedplus'
 
--- Completion LSP server source
-opt.autocomplete = true
+-- Completion. blink.cmp draws its own menu
+opt.autocomplete = false
 opt.completeopt = { 'menuone', 'noselect', 'popup' }
 
 -- Diagnostics react
