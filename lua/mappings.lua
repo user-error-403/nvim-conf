@@ -1,5 +1,3 @@
- 
-  
 local M = {}
 local map = vim.keymap.set 
 
@@ -64,6 +62,8 @@ map('n', '<C-CR>', function() insert_line('a') end, { desc = 'Split line after c
 map('n', 'p', 'N', { desc = 'Previous match' })
 map('n', 'gi', 'gri', { desc = 'Goto implementation' })
 map('n', 'gy', 'grt', { desc = 'Goto type definition' })
+-- Native gd is the built-in "local declaration" text search, not LSP.
+map('n', 'gd', vim.lsp.buf.definition, { desc = 'Goto definition' })
 map('n', '<S-Space>', 'K', { desc = 'Hover documentation' })
 map('n', '<Esc><Esc>', '<Cmd>nohlsearch<CR>', { desc = 'Clear search highlight', silent = true })
 
