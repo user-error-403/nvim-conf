@@ -17,8 +17,9 @@ return {
       },
       group_overrides = {
         NormalNC = { bg = '#2E3440' },
-        NormalFloat = { fg = '#CCCCCC', bg = '#202020' },
-        FloatBorder = { fg = '#454545', bg = '#202020' },
+        NormalFloat = { fg = '#CCCCCC', bg = '#20252E' },
+        BlinkCmpMenu = { fg = '#CCCCCC', bg = '#20252E' },
+        FloatBorder = { fg = '#454545', bg = '#20252E' },
         PmenuSel = { fg = '#FFFFFF', bg = '#2489DB' },
         Comment = { fg = '#9E9E9E', italic = true },
         SpecialComment = { fg = '#9E9E9E', italic = true },
