@@ -32,6 +32,7 @@ map('n', 'e', '$', { desc = 'Line end' })
 map('n', 'w', '05k', { desc = 'Column 0, up 5 lines' })
 map('n', 's', '05j', { desc = 'Column 0, down 5 lines' })
 map('n', 'gG', 'G', { desc = 'Buffer end' })
+map('n', '<C-/>', 'gcc', { desc = 'Toggle comment line', remap = true })
 
 -- 2. Editing ---------------------------------------------------------
 -- "_ in prevents touching clipboard
@@ -102,6 +103,7 @@ map('x', 'P', 'p', { desc = 'Paste over selection' })
 map('x', 'D', '<Esc>"_de', { desc = 'Delete to end of word' })
 map('x', '<Space>', '<Esc>i', { desc = 'Insert at cursor' })
 map('x', '/', 'y/<C-R>"', { desc = 'Search selected text' })
+map('x', '<C-/>', 'gc', { desc = 'Toggle comment selection', remap = true })
 
 -- Enter Visual mode and select in one press.
 map('n', 'J', 'vh', { desc = 'Select left' })
