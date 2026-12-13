@@ -39,3 +39,8 @@ opt.completeopt = { 'menuone', 'noselect', 'popup' }
 -- Diagnostics react
 opt.updatetime = 250
 opt.timeoutlen = 350
+
+-- Hide default UI elements
+opt.showmode = false
+opt.ruler = false
+opt.showcmd = false

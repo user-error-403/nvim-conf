@@ -10,9 +10,7 @@ return {
       git = { enable = true },
       renderer = { 
         group_empty = true ,
-        root_folder_label = function(path)
-          return vim.fn.fnamemodify(path, ':t'):upper()
-        end,
+        root_folder_label = ":t",
       },
       update_focused_file = { enable = true },
     },
