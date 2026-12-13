@@ -65,7 +65,7 @@ map('n', 'gy', 'grt', { desc = 'Goto type definition' })
 -- Native gd is the built-in "local declaration" text search, not LSP.
 map('n', 'gd', vim.lsp.buf.definition, { desc = 'Goto definition' })
 map('n', '<S-Space>', vim.lsp.buf.hover, { desc = 'Hover documentation' })
-map('n', '<Esc><Esc>', '<Cmd>nohlsearch<CR>', { desc = 'Clear search highlight', silent = true })
+map('n', '<Esc>', '<Cmd>nohlsearch<CR>', { desc = 'Clear search highlight', silent = true })
 
 -- 4. Splits, buffers, explorer ---------------------------------------------
 -- Focus nvim-tree (open if closed)
@@ -99,6 +99,7 @@ map('x', 'g', 'gg', { desc = 'Select to buffer start' })
 map('x', 'P', 'p', { desc = 'Paste over selection' })
 map('x', 'D', '<Esc>"_de', { desc = 'Delete to end of word' })
 map('x', '<Space>', '<Esc>i', { desc = 'Insert at cursor' })
+map('x', '/', 'y/<C-R>"', { desc = 'Search selected text' })
 
 -- Enter Visual mode and select in one press.
 map('n', 'J', 'vh', { desc = 'Select left' })
