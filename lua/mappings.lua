@@ -1,5 +1,7 @@
-local map = vim.keymap.set
+ 
+  
 local M = {}
+local map = vim.keymap.set 
 
 vim.g.mapleader = ','
 vim.g.maplocalleader = ','
@@ -18,7 +20,6 @@ vim.api.nvim_create_autocmd("CmdwinEnter", {
     vim.keymap.set("n", "<Esc>", "<Cmd>quit<CR>", { buffer = true, silent = true })
   end,
 })
-
 
 -- 1. Movement, Normal mode ------------------------------------------------
 map('n', '<Space>', 'a', { desc = 'Insert after cursor' })
@@ -44,17 +45,20 @@ map('n', 'r', '<C-r>', { desc = 'Redo' })
 map('n', '<C-y>', '<C-r>', { desc = 'Redo' })
 map('n', '<C-k><C-k>', 'DgJ', { desc = 'Delete to line end, join next' })
 
--- <CR> opens a line, but quickfix and help buffers need their own <CR>.
-local function insert_line()
+-- Line split in normal mode
+local cr  = vim.api.nvim_replace_termcodes('<CR>',  true, false, true)
+local esc = vim.api.nvim_replace_termcodes('<Esc>', true, false, true)
+
+local function insert_line(prefix)
   if vim.bo.buftype ~= '' then
-    local cr = vim.api.nvim_replace_termcodes('<CR>', true, false, true)
     vim.api.nvim_feedkeys(cr, 'n', false)
   else
-    vim.cmd('normal! o')
+    vim.api.nvim_feedkeys(prefix .. cr .. esc, 'n', false)
   end
 end
-map('n', '<CR>', insert_line, { desc = 'Insert line below' })
-map('n', '<C-CR>', insert_line, { desc = 'Insert line below' })
+
+map('n', '<CR>',   function() insert_line('i') end, { desc = 'Split line at cursor' })
+map('n', '<C-CR>', function() insert_line('a') end, { desc = 'Split line after cursor' })
 
 -- 3. Matches, search, LSP --------------------------------------------------
 map('n', 'p', 'N', { desc = 'Previous match' })
@@ -134,9 +138,9 @@ map('x', '*',
     vim.fn.setreg('/', vim.fn.escape(vim.fn.getreg('z'), '/\\'))
     vim.cmd('set hlsearch')
   end, { desc = 'Highlight selection, stay on it' })
-
 -- Add one cursor and move to the next match. Q toggles, CTRL-L clears all.
 map('n', '<C-n>', 'Qn', { desc = 'Add cursor at next match' })
+
 
 -- 8. nvim-tree buffer keys -------------------------------------------------
 function M.nvim_tree(bufnr)
