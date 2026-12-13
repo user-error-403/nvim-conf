@@ -65,6 +65,7 @@ map('n', 'gy', 'grt', { desc = 'Goto type definition' })
 -- Native gd is the built-in "local declaration" text search, not LSP.
 map('n', 'gd', vim.lsp.buf.definition, { desc = 'Goto definition' })
 map('n', '<S-Space>', vim.lsp.buf.hover, { desc = 'Hover documentation' })
+map('n', '<leader>D', '<C-w-d>',{ desc = 'Toggle Diagnostics'})
 map('n', '<Esc>', '<Cmd>nohlsearch<CR>', { desc = 'Clear search highlight', silent = true })
 
 -- 4. Splits, buffers, explorer ---------------------------------------------
@@ -82,6 +83,7 @@ end, { desc = 'Toggle file tree' })
 
 map('n', '<A-.>', '<C-w>w', { desc = 'Focus next split' })
 map('n', '<A-,>', '<C-w>W', { desc = 'Focus previous split' })
+map('n', '<A-q>', ':bp | bd #<CR>', { desc = 'Close buffer cleanly', silent = true })
 map('n', '<A-l>', '<Cmd>bnext<CR>', { desc = 'Next buffer' })
 map('n', '<A-j>', '<Cmd>bprev<CR>', { desc = 'Previous buffer' })
 map('n', '<leader>v', '<C-w>v', { desc = 'Vertical split' })
