@@ -60,6 +60,14 @@ return {
       },
       lualine_x = {
         { 'diff', symbols = { added = '󰐕 ', modified = '󰏫 ', removed = '󰍴 ' } },
+        {
+        'lsp_status',
+        icon = '',
+        symbols = {
+          done = '✓',
+          separator = ' ',
+            },
+        },
         { 'encoding' },
         { 'fileformat' },
       },
