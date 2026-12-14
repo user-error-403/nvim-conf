@@ -66,6 +66,8 @@ map('n', 'gy', 'grt', { desc = 'Goto type definition' })
 map('n', 'gd', vim.lsp.buf.definition, { desc = 'Goto definition' })
 map('n', '<S-Space>', vim.lsp.buf.hover, { desc = 'Hover documentation' })
 map('n', '<leader>d', '<C-w-d>',{ desc = 'Toggle Diagnostics'})
+map('n', '<leader>w', vim.diagnostic.setqflist, { desc = 'Workspace Diagnostics' })
+map('n', '<leader>x', '<Cmd>cclose<CR> | normal! <Esc><CR>', { desc = 'Close Workspace Diagnostics', silent = true })
 map('n', '<Esc>', '<Cmd>nohlsearch<CR>', { desc = 'Clear search highlight', silent = true })
 
 -- NORMAL MODE: SPLITS, BUFFERS, EXPLORER ------------------------------------
@@ -136,6 +138,7 @@ map('i', '<A-BS>', '<C-w>', { desc = 'Delete word left' })
 map('i', '<A-d>', '<Del>', { desc = 'Delete forward' })
 map('i', '<A-S-d>', '<C-o>dw', { desc = 'Delete word right' })
 map('i', '<C-k><C-k>', '<C-o>D', { desc = 'Delete to line end' })
+map('i', '<C-p>', '<C-r>+', { desc = 'Paste after cursor' })
 
 -- MULTICURSOR ----------------------------------------------------------
 -- Select -> highlight occurence -> stay on first occurence
