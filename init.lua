@@ -22,6 +22,14 @@ if not uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+-- Force access with pixi global binaries even on other shell
+do
+  local pixi_bin = vim.fn.expand('~/.pixi/bin')
+  if vim.fn.isdirectory(pixi_bin) == 1 and not (':' .. vim.env.PATH .. ':'):find(':' .. pixi_bin .. ':', 1, true) then
+    vim.env.PATH = pixi_bin .. ':' .. vim.env.PATH
+  end
+end
+
 require('options')
 require('mappings')
 

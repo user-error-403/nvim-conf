@@ -20,10 +20,12 @@ return {
             return
           end
 
+          -- Commented out as ruff somehow able to lints along with ty 
+          --
           -- Prevent ruff in parameter hints, it only lints/format.
-          if client.name == 'ruff' then
-            client.server_capabilities.hoverProvider = false
-          end
+          -- if client.name == 'ruff' then
+          --   client.server_capabilities.hoverProvider = false
+          -- end
 
           -- Prevent LSPs to overrides python tree-sitter semantic highlighting
           if client.name == 'ty' or client.name == 'pyright' or client.name == 'basedpyright' then
@@ -52,6 +54,10 @@ return {
             },
           },
         },
+      })
+
+      vim.lsp.config('bashls', {
+        filetypes = { 'bash', 'sh', 'zsh' },
       })
 
       vim.lsp.config('lua_ls', {
@@ -84,6 +90,16 @@ return {
       if vim.fn.executable('lua-language-server') == 1 then
         table.insert(start, 'lua_ls')
       end
+
+      -- Global LSP from my pixi global
+      if vim.fn.executable('bash-language-server') == 1 then
+        table.insert(start, 'bashls')
+      end
+
+      if vim.fn.executable('markdown-oxide') == 1 then
+        table.insert(start, 'markdown_oxide')
+      end
+
 
       vim.lsp.enable(start)
     end,
