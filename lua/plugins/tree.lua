@@ -5,7 +5,7 @@ return {
     -- Loaded on first use, so startup stays small.
     cmd = { 'NvimTreeToggle', 'NvimTreeFocus' },
     opts = {
-      on_attach = require('mappings').nvim_tree,
+      on_attach = require('mappings.tree').nvim_tree,
       view = { width = 30 },
       git = { enable = true },
       renderer = { 

@@ -44,6 +44,15 @@ return {
         -- Keep the tree's empty area seamless with the editor.
         NvimTreeEndOfBuffer = { fg = '#2E3440', bg = '#2E3440' },
 
+        -- Git diff colors in one place. lualine's diff  and the mini.diff gutter signs
+        LuaLineDiffAdd = { fg = '#2fc427' },
+        LuaLineDiffChange = { fg = '#e8e8a9' },
+        LuaLineDiffDelete = { fg = '#fc4e80' },
+
+        MiniDiffSignAdd = { link = 'LuaLineDiffAdd' },
+        MiniDiffSignChange = { link = 'LuaLineDiffChange' },
+        MiniDiffSignDelete = { link = 'LuaLineDiffDelete' },
+
         -- Editor focus = tree is "not current" -> NC group used.
         -- Set,so the window doesn't fall back to the black terminal background.
         NvimTreeNormalNC = { bg = '#2E3440' },
