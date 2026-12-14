@@ -1,5 +1,4 @@
-local M = {}
-local map = vim.keymap.set 
+local map = vim.keymap.set
 
 vim.g.mapleader = ','
 vim.g.maplocalleader = ','
@@ -21,7 +20,7 @@ vim.api.nvim_create_autocmd("CmdwinEnter", {
 
 -- NORMAL MODE: MOVEMENT  ------------------------------------------------
 map('n', '<Space>', 'a', { desc = 'Insert after cursor' })
-map('n', '<C-Space>', 'i', { desc = 'Insert before cursor' })
+map('n', '<S-Space>', 'i', { desc = 'Insert before cursor' })
 map('n', 'i', 'k', { desc = 'Up' })
 map('n', 'k', 'j', { desc = 'Down' })
 map('n', 'j', 'h', { desc = 'Left' })
@@ -64,7 +63,7 @@ map('n', 'p', 'N', { desc = 'Previous match' })
 map('n', 'gi', 'gri', { desc = 'Goto implementation' })
 map('n', 'gy', 'grt', { desc = 'Goto type definition' })
 map('n', 'gd', vim.lsp.buf.definition, { desc = 'Goto definition' })
-map('n', '<S-Space>', vim.lsp.buf.hover, { desc = 'Hover documentation' })
+map('n', '<leader><Space>', vim.lsp.buf.hover, { desc = 'Hover documentation' })
 map('n', '<leader>d', '<C-w-d>',{ desc = 'Toggle Diagnostics'})
 map('n', '<leader>w', vim.diagnostic.setqflist, { desc = 'Workspace Diagnostics' })
 map('n', '<leader>x', '<Cmd>cclose<CR> | normal! <Esc><CR>', { desc = 'Close Workspace Diagnostics', silent = true })
@@ -86,6 +85,7 @@ end, { desc = 'Toggle file tree' })
 map('n', '<A-q>', ':bp | bd #<CR>', { desc = 'Close buffer cleanly', silent = true })
 map('n', '<A-l>', '<Cmd>bnext<CR>', { desc = 'Next buffer' })
 map('n', '<A-j>', '<Cmd>bprev<CR>', { desc = 'Previous buffer' })
+map('n', '<leader>q', ':bp | bd! #<CR>', { desc = 'Force close buffer', silent = true })
 map('n', '<leader>v', '<C-w>v', { desc = 'Vertical split' })
 map('n', '<leader>s', '<C-w>s', { desc = 'Horizontal split' })
 map('n', '<leader>c', '<C-w>c', { desc = 'Close split' })
@@ -93,6 +93,7 @@ map('n', '<leader>l', '<C-w>w', { desc = 'Focus next split' })
 map('n', '<leader>j', '<C-w>W', { desc = 'Focus previous split' })
 map("n", "<leader>o", "<C-o>", { desc = "Jump back" })
 map("n", "<leader>i", "<C-i>", { desc = "Jump forward" })
+
 -- VISUAL MODE --------------------------------------------------------------
 map('x', 'i', 'k', { desc = 'Select up' })
 map('x', 'k', 'j', { desc = 'Select down' })
@@ -104,6 +105,7 @@ map('x', 'g', 'gg', { desc = 'Select to buffer start' })
 map("x", "<Tab>", ">gv", { desc = "Indent selection" })
 map("x", "<S-Tab>", "<gv", { desc = "Unindent selection" })
 map('x', 'P', 'p', { desc = 'Paste over selection' })
+map('x', 'd', '"_x', { desc = 'Delete character' })
 map('x', 'D', '<Esc>"_de', { desc = 'Delete to end of word' })
 map('x', '<Space>', '<Esc>i', { desc = 'Insert at cursor' })
 map('x', '/', 'y/<C-R>"', { desc = 'Search selected text' })
@@ -125,89 +127,33 @@ map('x', 'K', 'j', { desc = 'Extend down' })
 map('x', 'F', 'w', { desc = 'Extend word right' })
 map('x', 'E', 'g_', { desc = 'Extend to line end' })
 
+-- Wrap the selection in a pair (visual mode): lua/mappings/surround.lua
+require('mappings.surround').setup()
+
 -- INSERT MODE -----------------------------------------------------------
-map('i', '<A-i>', '<Up>', { desc = 'Cursor up' })
-map('i', '<A-k>', '<Down>', { desc = 'Cursor down' })
-map('i', '<A-j>', '<Left>', { desc = 'Cursor left' })
-map('i', '<A-l>', '<Right>', { desc = 'Cursor right' })
-map('i', '<A-a>', '<Home>', { desc = 'Line start' })
-map('i', '<A-b>', '<C-Left>', { desc = 'Word left' })
-map('i', '<A-f>', '<C-Right>', { desc = 'Word right' })
-map('i', '<C-BS>', '<C-w>', { desc = 'Delete word left' })
-map('i', '<A-BS>', '<C-w>', { desc = 'Delete word left' })
-map('i', '<A-d>', '<Del>', { desc = 'Delete forward' })
-map('i', '<A-S-d>', '<C-o>dw', { desc = 'Delete word right' })
-map('i', '<C-k><C-k>', '<C-o>D', { desc = 'Delete to line end' })
-map('i', '<C-p>', '<C-r>+', { desc = 'Paste after cursor' })
+map('i', '<a-i>', '<up>', { desc = 'cursor up' })
+map('i', '<a-k>', '<down>', { desc = 'cursor down' })
+map('i', '<a-j>', '<left>', { desc = 'cursor left' })
+map('i', '<a-l>', '<right>', { desc = 'cursor right' })
+map('i', '<a-a>', '<home>', { desc = 'line start' })
+map('i', '<a-b>', '<c-left>', { desc = 'word left' })
+map('i', '<a-f>', '<c-right>', { desc = 'word right' })
+map('i', '<c-bs>', '<c-w>', { desc = 'delete word left' })
+map('i', '<a-bs>', '<c-w>', { desc = 'delete word left' })
+map('i', '<a-d>', '<del>', { desc = 'delete forward' })
+map('i', '<a-s-d>', '<c-o>dw', { desc = 'delete word right' })
+map('i', '<c-k><c-k>', '<c-o>d', { desc = 'delete to line end' })
+map('i', '<c-p>', '<c-r>+', { desc = 'paste after cursor' })
 
 -- MULTICURSOR ----------------------------------------------------------
--- Select -> highlight occurence -> stay on first occurence
+-- select -> highlight occurence -> stay on first occurence
 map('x', '*', 
   function()
     vim.cmd('normal! "zy')
     vim.fn.setreg('/', vim.fn.escape(vim.fn.getreg('z'), '/\\'))
     vim.cmd('set hlsearch')
-  end, { desc = 'Highlight selection, stay on it' })
--- Add one cursor and move to the next match. Q toggles, CTRL-L clears all.
-map('n', '<C-n>', 'Qn', { desc = 'Add cursor at next match' })
+  end, { desc = 'highlight selection, stay on it' })
 
+-- add one cursor and move to the next match. q toggles, ctrl-l clears all.
+map('n', '<c-n>', 'qn', { desc = 'add cursor at next match' })
 
--- NVIM-TREE KEYBINDS ---------------------------------------------------
-function M.nvim_tree(bufnr)
-  local api = require('nvim-tree.api')
-  local opts = { buffer = bufnr, silent = true, nowait = true }
-
-  local function node()
-    return api.tree.get_node_under_cursor()
-  end
-
-  local function open_file()
-    local n = node()
-    if not n or n.type ~= 'file' then
-      return
-    end
-    api.node.open.edit(n)
-  end
-
-  local function expand_folder()
-    local n = node()
-    if not n or n.type ~= 'directory' or n.open then
-      return
-    end
-    api.node.open.edit(n)
-  end
-
-  local function create_folder()
-    local n = node()
-    if not n then
-      return
-    end
-    local parent = n.type == 'directory' and n.absolute_path or vim.fs.dirname(n.absolute_path)
-    vim.ui.input({ prompt = 'New folder: ' }, function(name)
-      if not name or name == '' then
-        return
-      end
-      local path = vim.fs.joinpath(parent, name)
-      if vim.fn.mkdir(path, 'p') == 0 then
-        vim.notify('Could not create ' .. path, vim.log.levels.ERROR)
-        return
-      end
-      api.tree.reload()
-    end)
-  end
-
-  map('n', 'i', 'k', vim.tbl_extend('force', opts, { desc = 'Up' }))
-  map('n', 'k', 'j', vim.tbl_extend('force', opts, { desc = 'Down' }))
-  map('n', 'j', api.node.navigate.parent_close, vim.tbl_extend('force', opts, { desc = 'Collapse folder' }))
-  map('n', 'l',  expand_folder, vim.tbl_extend('force', opts, { desc = 'Expand folder' }))
-  map('n', '<CR>', open_file, vim.tbl_extend('force', opts, { desc = 'Open file' }))
-  map('n', 'a', api.fs.create, vim.tbl_extend('force', opts, { desc = 'Create file' }))
-  map('n', 'A', create_folder, vim.tbl_extend('force', opts, { desc = 'Create folder' }))
-  map('n', 'd', api.fs.remove, vim.tbl_extend('force', opts, { desc = 'Delete' }))
-  map('n', 'x', api.fs.cut, vim.tbl_extend('force', opts, { desc = 'Cut' }))
-  map('n', 'P', api.fs.paste, vim.tbl_extend('force', opts, { desc = 'Paste' }))
-  map('n', '<Space>', api.marks.toggle, vim.tbl_extend('force', opts, { desc = 'Mark for bulk action' }))
-  map('n', '<Esc>', '<C-w>p', vim.tbl_extend('force', opts, { desc = 'Unfocus tree (go to previous window)' })) 
-end
-
-return M
