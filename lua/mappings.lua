@@ -3,15 +3,7 @@ local map = vim.keymap.set
 vim.g.mapleader = ','
 vim.g.maplocalleader = ','
 
--- UNBIND UNUSED FEATURES -------------------------------------------------
-map("n", "q", "<Nop>", { desc = "Disable macro recording" })
-
--- Enable q: q/ and q? keybinds
-map("n", "q:", "q:", { desc = "Command-line window" })
-map("n", "q/", "q/", { desc = "Forward search history window" })
-map("n", "q?", "q?", { desc = "Backward search history window" })
-
--- quit commandline window
+-- Moveout of pop-up buffer/terminal/etc --------------------------------
 vim.api.nvim_create_autocmd("CmdwinEnter", {
   callback = function()
     map("n", "<Esc>", "<Cmd>quit<CR>", { buffer = true, silent = true })
@@ -110,6 +102,8 @@ map('x', 'D', '<Esc>"_de', { desc = 'Delete to end of word' })
 map('x', '<Space>', '<Esc>i', { desc = 'Insert at cursor' })
 map('x', '/', 'y/<C-R>"', { desc = 'Search selected text' })
 map('x', '<C-/>', 'gc', { desc = 'Toggle comment selection', remap = true })
+map('x', 'wl', 'u', { desc = 'Lowercase section' })
+map('x', 'wu', 'U', { desc = 'Uppercase selection' })
 
 -- Enter Visual mode and select in one press.
 map('n', 'J', 'vh', { desc = 'Select left' })
@@ -131,19 +125,18 @@ map('x', 'E', 'g_', { desc = 'Extend to line end' })
 require('mappings.surround').setup()
 
 -- INSERT MODE -----------------------------------------------------------
-map('i', '<a-i>', '<up>', { desc = 'cursor up' })
-map('i', '<a-k>', '<down>', { desc = 'cursor down' })
-map('i', '<a-j>', '<left>', { desc = 'cursor left' })
-map('i', '<a-l>', '<right>', { desc = 'cursor right' })
-map('i', '<a-a>', '<home>', { desc = 'line start' })
-map('i', '<a-b>', '<c-left>', { desc = 'word left' })
-map('i', '<a-f>', '<c-right>', { desc = 'word right' })
-map('i', '<c-bs>', '<c-w>', { desc = 'delete word left' })
-map('i', '<a-bs>', '<c-w>', { desc = 'delete word left' })
-map('i', '<a-d>', '<del>', { desc = 'delete forward' })
-map('i', '<a-s-d>', '<c-o>dw', { desc = 'delete word right' })
-map('i', '<c-k><c-k>', '<c-o>d', { desc = 'delete to line end' })
-map('i', '<c-p>', '<c-r>+', { desc = 'paste after cursor' })
+map('i', '<A-i>', '<up>', { desc = 'cursor up' })
+map('i', '<A-k>', '<down>', { desc = 'cursor down' })
+map('i', '<A-j>', '<left>', { desc = 'cursor left' })
+map('i', '<A-l>', '<right>', { desc = 'cursor right' })
+map('i', '<A-a>', '<home>', { desc = 'line start' })
+map('i', '<A-b>', '<C-left>', { desc = 'word left' })
+map('i', '<A-f>', '<C-right>', { desc = 'word right' })
+map('i', '<A-BS>', '<C-w>', { desc = 'delete word left' })
+map('i', '<A-d>', '<Del>', { desc = 'delete forward' })
+map('i', '<A-S-d>', '<C-o>dw', { desc = 'delete word right' })
+map('i', '<C-k><C-k>', '<C-o>d', { desc = 'delete to line end' })
+map('i', '<C-p>', '<C-r>+', { desc = 'paste after cursor' })
 
 -- MULTICURSOR ----------------------------------------------------------
 -- select -> highlight occurence -> stay on first occurence
@@ -155,5 +148,22 @@ map('x', '*',
   end, { desc = 'highlight selection, stay on it' })
 
 -- add one cursor and move to the next match. q toggles, ctrl-l clears all.
-map('n', '<c-n>', 'qn', { desc = 'add cursor at next match' })
+map('n', '<C-n>', 'Qn', { desc = 'add cursor at next match' })
+
+
+-- UNBIND KEYBINDS -----------------------------------------------------
+map("n", "q", "<Nop>", { desc = "Disable macro recording" })
+
+-- Enable q: q/ and q? 
+-- explicitly after removing macro record 'q'
+map("n", "q:", "q:", { desc = "Command-line window" })
+map("n", "q/", "q/", { desc = "Forward search history window" })
+map("n", "q?", "q?", { desc = "Backward search history window" })
+
+-- Remove u/U in visual mode already assign to 'w' chords
+map("x", "u", "<Nop>", { desc = "Disable built-in lowercase" })
+map("x", "U", "<Nop>", { desc = "Disable built-in uppercase" })
+
+-- Unused chords
+
 
