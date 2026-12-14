@@ -29,8 +29,8 @@ return {
       -- Prevents hunk operations on normal mode
       for _, key in ipairs({ '<leader>ga', '<leader>gr' }) do
         vim.keymap.set('n', key, function()
-          vim.notify('Needs a selection: use visual-block mode', vim.log.levels.WARN)
-        end, { desc = 'visual-block mode only' })
+          vim.notify('Needs a selection: use visual mode', vim.log.levels.WARN)
+        end, { desc = 'Visual mode only' })
       end
     end,
   },

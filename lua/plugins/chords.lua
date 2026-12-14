@@ -3,6 +3,28 @@ return {
   version = "*",
   config = function()
     local miniclue = require("mini.clue")
+
+    -- g chords kept in the popup then hide others
+    local keep_g = {
+      "g'",
+      'g<C-x>',
+      'g<Tab>',
+      'gD',
+      'gd',
+      'ge',
+      'gg',
+      'gi',
+      'gr',
+      'gT',
+      'gt',
+    }
+
+    local function g_clues()
+      return vim.tbl_filter(function(clue)
+        return vim.tbl_contains(keep_g, clue.keys)
+      end, miniclue.gen_clues.g())
+    end
+
     miniclue.setup({
       window = {
         delay = 200,
@@ -15,10 +37,11 @@ return {
         { mode = { "n", "x" }, keys = "<Leader>" },
         { mode = { "n", "x" }, keys = "g" },
         { mode = "n", keys = "<C-w>" },
+        { mode = "x", keys = "w" },
       },
       clues = {
         -- Enhance built-in prefixes with descriptions
-        miniclue.gen_clues.g(),
+        g_clues(),
         miniclue.gen_clues.windows(),
       },
     })

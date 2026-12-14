@@ -18,7 +18,7 @@ map('n', 'k', 'j', { desc = 'Down' })
 map('n', 'j', 'h', { desc = 'Left' })
 map('n', 'f', 'w', { desc = 'Word right' })
 map('n', 'a', '^', { desc = 'Line start' })
-map('n', 'A', '0', { desc = 'First column of line' })
+map('n', 'ga', '0', { desc = 'Start of line' })
 map('n', 'e', '$', { desc = 'Line end' })
 map('n', 'w', '05k', { desc = 'Column 0, up 5 lines' })
 map('n', 's', '05j', { desc = 'Column 0, down 5 lines' })
@@ -164,6 +164,27 @@ map("n", "q?", "q?", { desc = "Backward search history window" })
 map("x", "u", "<Nop>", { desc = "Disable built-in lowercase" })
 map("x", "U", "<Nop>", { desc = "Disable built-in uppercase" })
 
--- Unused chords
+-- Unused chords ------ ------------------------------------------------
+vim.api.nvim_create_autocmd('VimEnter', {
+  once = true,
+  callback = function()
+    for _, item in ipairs({
 
+      -- remove ununsed 'g' chords
+      { 'n', 'gx' },
+      { 'x', 'gx' },
+      { 'n', 'g%' },
+      { 'x', 'g%' },
+      { 'o', 'g%' },
+      { 'n', 'gO' },
+
+      -- remove 'a' and 'i' chords in visual modes
+      { 'x', 'an' },
+      { 'x', 'in' },
+      { 'x', 'a%' },
+    }) do
+      pcall(vim.keymap.del, item[1], item[2])
+    end
+  end,
+})
 
