@@ -8,8 +8,8 @@ return {
       on_attach = require('mappings.tree').nvim_tree,
       view = { width = 30 },
       git = { enable = true },
-      renderer = { 
-        group_empty = true ,
+      renderer = {
+        group_empty = true,
         root_folder_label = ":t",
       },
       update_focused_file = { enable = true },

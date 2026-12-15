@@ -5,16 +5,16 @@ return {
     event = 'VeryLazy',
     config = function()
       require('mini.diff').setup({
-        -- Gutter signs 
+        -- Gutter signs
         view = {
           style = 'sign',
           signs = { add = '+', change = '~', delete = '󰍴' },
         },
-   
+
         mappings = {
           apply = '<leader>ga',
           reset = '<leader>gr',
-          textobject = 'ga',
+          textobject = '',
           goto_first = '[H',
           goto_prev = '[h',
           goto_next = ']h',
@@ -29,7 +29,7 @@ return {
       -- Prevents hunk operations on normal mode
       for _, key in ipairs({ '<leader>ga', '<leader>gr' }) do
         vim.keymap.set('n', key, function()
-          vim.notify('Needs a selection: use visual mode', vim.log.levels.WARN)
+          vim.notify('Needs selection: use visual mode', vim.log.levels.WARN)
         end, { desc = 'Visual mode only' })
       end
     end,

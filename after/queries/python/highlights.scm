@@ -8,3 +8,10 @@
 ((identifier) @constant
   (#lua-match? @constant "^_?[A-Z][A-Z0-9_]*$")
   (#set! priority 110))
+
+;
+; custom colors for each delimiter
+(["(" ")"] @punctuation.bracket.round (#set! priority 110))
+(["[" "]"] @punctuation.bracket.square (#set! priority 110))
+(["{" "}"] @punctuation.bracket.curly (#set! priority 110))
+

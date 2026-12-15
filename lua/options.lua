@@ -9,6 +9,19 @@ opt.laststatus = 3
 opt.mouse = 'a'
 opt.scrolloff = 4
 
+-- Absolute on insert mode
+vim.api.nvim_create_autocmd("InsertEnter", {
+  callback = function()
+    vim.wo.relativenumber = false
+  end,
+})
+
+vim.api.nvim_create_autocmd("InsertLeave", {
+  callback = function()
+    vim.wo.relativenumber = true
+  end,
+})
+
 -- Editing
 opt.expandtab = true
 opt.shiftwidth = 4
@@ -44,3 +57,34 @@ opt.timeoutlen = 350
 opt.showmode = false
 opt.ruler = false
 opt.showcmd = false
+-- Suppress undo/redo messages ("N changes; before #...") and oldest/newest change.
+opt.shortmess:append('u')
+
+-- Native float message and auto hide cmd line
+require('vim._core.ui2').enable({
+  msg = {
+    targets = { default = 'msg' },
+  },
+})
+opt.cmdheight = 0
+
+-- Match ui2 window background to the message background (editor bg)
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'cmd', 'msg', 'pager', 'dialog' },
+  callback = function(args)
+    local normal = vim.api.nvim_get_hl(0, { name = 'Normal' })
+    local border = vim.api.nvim_get_hl(0, { name = 'FloatBorder' })
+    vim.api.nvim_set_hl(0, 'Ui2Normal', { fg = normal.fg, bg = normal.bg })
+    vim.api.nvim_set_hl(0, 'Ui2FloatBorder', { fg = border.fg, bg = normal.bg })
+
+    local hl = { 'Normal:Ui2Normal', 'NormalNC:Ui2Normal', 'FloatBorder:Ui2FloatBorder' }
+    if args.match ~= 'pager' then
+      table.insert(hl, 'Search:,CurSearch:,IncSearch:')
+    end
+
+    vim.api.nvim_set_option_value('winhighlight', table.concat(hl, ','), {
+      scope = 'local',
+      win = vim.api.nvim_get_current_win(),
+    })
+  end,
+})
