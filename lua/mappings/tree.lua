@@ -38,7 +38,7 @@ function M.nvim_tree(bufnr)
       end
       local path = vim.fs.joinpath(parent, name)
       if vim.fn.mkdir(path, 'p') == 0 then
-        vim.notify('could not create ' .. path, vim.log.levels.error)
+        vim.notify('could not create ' .. path, vim.log.levels.ERROR)
         return
       end
       api.tree.reload()
@@ -48,12 +48,13 @@ function M.nvim_tree(bufnr)
   map('n', 'i', 'k', vim.tbl_extend('force', opts, { desc = 'up' }))
   map('n', 'k', 'j', vim.tbl_extend('force', opts, { desc = 'down' }))
   map('n', 'j', api.node.navigate.parent_close, vim.tbl_extend('force', opts, { desc = 'collapse folder' }))
-  map('n', 'l',  expand_folder, vim.tbl_extend('force', opts, { desc = 'expand folder' }))
+  map('n', 'l', expand_folder, vim.tbl_extend('force', opts, { desc = 'expand folder' }))
   map('n', '<cr>', open_file, vim.tbl_extend('force', opts, { desc = 'open file' }))
   map('n', 'a', api.fs.create, vim.tbl_extend('force', opts, { desc = 'create file' }))
   map('n', 'A', create_folder, vim.tbl_extend('force', opts, { desc = 'create folder' }))
   map('n', 'd', api.fs.remove, vim.tbl_extend('force', opts, { desc = 'Delete' }))
   map('n', 'x', api.fs.cut, vim.tbl_extend('force', opts, { desc = 'Cut' }))
+  map('n', 'r', api.fs.rename, vim.tbl_extend('force', opts, { desc = 'Rename' }))
   map('n', 'P', api.fs.paste, vim.tbl_extend('force', opts, { desc = 'Paste' }))
   map('n', '<Space>', api.marks.toggle, vim.tbl_extend('force', opts, { desc = 'Mark for bulk action' }))
   map('n', '<Esc>', '<C-w>p', vim.tbl_extend('force', opts, { desc = 'Unfocus tree (go to previous window)' }))

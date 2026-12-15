@@ -27,7 +27,7 @@ return {
 
     miniclue.setup({
       window = {
-        delay = 200,
+        delay = 100,
         config = {
           width = 45,
           border = "rounded",
@@ -36,8 +36,8 @@ return {
       triggers = {
         { mode = { "n", "x" }, keys = "<Leader>" },
         { mode = { "n", "x" }, keys = "g" },
-        { mode = "n", keys = "<C-w>" },
-        { mode = "x", keys = "w" },
+        { mode = "n",          keys = "<C-w>" },
+        { mode = "x",          keys = "w" },
       },
       clues = {
         -- Enhance built-in prefixes with descriptions
@@ -47,4 +47,3 @@ return {
     })
   end,
 }
-

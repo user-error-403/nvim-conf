@@ -5,7 +5,10 @@ return {
     dependencies = { 'rafamadriz/friendly-snippets' },
     opts = {
       -- super-tab: <Tab> accepts the selected item
-      keymap = { preset = 'super-tab' },
+      keymap = {
+        preset = 'super-tab',
+        ['<C-k>'] = false,
+      },
 
       signature = {
         enabled = true,
@@ -22,16 +25,17 @@ return {
         documentation = { auto_show = false },
       },
 
-      sources = { default = { 'lsp', 'path', 'snippets', 'buffer' }, 
-      providers = {
-        buffer = {
+      sources = {
+        default = { 'lsp', 'path', 'snippets', 'buffer' },
+        providers = {
+          buffer = {
             score_offset = 100, -- buffer objects first
-            },
-        lsp = {
-            score_offset = 10,  -- LSP second (like parameters, types)
-            },
-        path = {
-            score_offset = 0,   -- Shouldn't show at all, auto-import disabled
+          },
+          lsp = {
+            score_offset = 10, -- LSP second (like parameters, types)
+          },
+          path = {
+            score_offset = 0, -- Shouldn't show at all, auto-import disabled
           },
         },
       },

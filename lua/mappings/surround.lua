@@ -1,4 +1,4 @@
--- Wrap the visual selection in a pair: S" S' S` S( S[ S{
+-- Wrap the visual selection in a pair: s" s' s` s( s[ s{
 local M = {}
 local map = vim.keymap.set
 
@@ -12,10 +12,11 @@ local wrappers = {
   [']'] = { '[', ']' },
   ['{'] = { '{', '}' },
   ['}'] = { '{', '}' },
+  ['*'] = { '*', '*' },
 }
 
 function M.setup()
-  map('x', 'S', function()
+  map('x', 's', function()
     -- Capture the selection first: after leaving visual mode, getpos() only
     -- sees the '< and '> marks, which lose the shape of block selections.
     local mode = vim.fn.mode():sub(1, 1) -- 'v', 'V' or v-block
@@ -38,7 +39,9 @@ function M.setup()
     local first_edit = true
     local function insert(row, col, text)
       if not first_edit then
-        pcall(vim.cmd, 'undojoin') -- keep the wrap a single undo step
+        pcall(function()
+          vim.cmd('undojoin') -- keep the wrap a single undo step
+        end)
       end
       first_edit = false
       vim.api.nvim_buf_set_text(0, row, col, row, col, { text })
