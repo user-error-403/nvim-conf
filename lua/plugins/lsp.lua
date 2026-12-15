@@ -20,7 +20,7 @@ return {
             return
           end
 
-          -- Commented out as ruff somehow able to lints along with ty 
+          -- Commented out as ruff somehow able to lints along with ty
           --
           -- Prevent ruff in parameter hints, it only lints/format.
           -- if client.name == 'ruff' then
@@ -37,12 +37,12 @@ return {
       vim.lsp.config('ty', {
         settings = {
           ty = {
-              completions = {
+            completions = {
               autoImport = false, -- Disables annoying  auto-import suggestions
             },
           },
         },
-     })
+      })
 
       vim.lsp.config('pyright', {
         settings = {
@@ -58,13 +58,29 @@ return {
 
       vim.lsp.config('bashls', {
         filetypes = { 'bash', 'sh', 'zsh' },
+        settings = {
+          bashIde = {
+            -- Must be the shellcheck executable path, not a directory.
+            shellcheckPath = vim.fn.exepath('shellcheck'),
+          },
+        },
       })
 
       vim.lsp.config('lua_ls', {
         settings = {
           Lua = {
-            runtime = { version = 'LuaJIT' },
-            workspace = { checkThirdParty = false },
+            runtime = {
+              version = 'LuaJIT',
+              path = { 'lua/?.lua', 'lua/?/init.lua' },
+            },
+            workspace = {
+              checkThirdParty = false,
+              library = { vim.env.VIMRUNTIME },
+            },
+            diagnostics = {
+              globals = { 'vim', 'Snacks' },
+              disable = { 'assign-type-mismatch' }
+            },
             telemetry = { enable = false },
           },
         },

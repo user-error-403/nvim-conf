@@ -12,7 +12,7 @@ return {
   },
   opts = {
     formatters_by_ft = {
-      -- Prettier 
+      -- Prettier
       javascript = { 'prettier' },
       typescript = { 'prettier' },
       javascriptreact = { 'prettier' },
@@ -34,7 +34,7 @@ return {
       python = { 'black' },
     },
 
-    -- Fixed formatter args 
+    -- Fixed formatter args
     -- Indentation - 4 spaces
     formatters = {
       prettier = {
