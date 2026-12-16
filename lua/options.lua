@@ -45,6 +45,20 @@ opt.winborder = 'rounded'
 -- System clipboard used by the y, x and P mappings.
 opt.clipboard = 'unnamedplus'
 
+-- Fix for stupid one-way wayland clipboard
+vim.g.clipboard = {
+  name = 'wl-clipboard',
+  copy = {
+    ['+'] = { 'wl-copy' },
+    ['*'] = { 'wl-copy' },
+  },
+  paste = {
+    ['+'] = { 'wl-paste', '--no-newline' },
+    ['*'] = { 'wl-paste', '--no-newline' },
+  },
+  cache_enabled = 0,
+}
+
 -- Completion. blink.cmp draws its own menu
 opt.autocomplete = false
 opt.completeopt = { 'menuone', 'noselect', 'popup' }

@@ -20,6 +20,7 @@ map('n', 'f', 'w', { desc = 'Word right' })
 map('n', 'a', '^', { desc = 'Line start' })
 map('n', 'A', '0', { desc = 'Start of line' })
 map('n', 'E', '$', { desc = 'Line end' })
+map("n", 'P', '"*p', { desc = "Paste under cursor" })
 map('n', 'w', '05k', { desc = 'Column 0, up 5 lines' })
 map('n', 's', '05j', { desc = 'Column 0, down 5 lines' })
 map('n', 'gG', 'G', { desc = 'Buffer end' })
@@ -98,7 +99,7 @@ map('x', 'E', 'g_', { desc = 'Select to line end' })
 map('x', 'g', 'gg', { desc = 'Select to buffer start' })
 map("x", "<Tab>", ">gv", { desc = "Indent selection" })
 map("x", "<S-Tab>", "<gv", { desc = "Unindent selection" })
-map('x', 'P', 'p', { desc = 'Paste over selection' })
+map("x", 'P', '"*p', { desc = "Paste over Selection" })
 map('x', 'd', '"_x', { desc = 'Delete character' })
 map('x', 'D', '<Esc>"_de', { desc = 'Delete to end of word' })
 map('x', '<Space>', '<Esc>i', { desc = 'Insert at cursor' })
@@ -138,6 +139,9 @@ map('n', '<C-n>', 'Qn', { desc = 'add cursor at next match' })
 
 
 -- UNBIND KEYBINDS -----------------------------------------------------
+-- Unbind suspend
+map({ "n", "v", "i" }, "<C-z>", "<Nop>", { desc = "Disable Ctrl+Z" })
+
 map("n", "q", "<Nop>", { desc = "Disable macro recording" })
 
 -- Explicitly Enable q: q/ and q?

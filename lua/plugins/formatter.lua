@@ -38,10 +38,10 @@ return {
     -- Indentation - 4 spaces
     formatters = {
       prettier = {
-        prepend_args = { '--tab-width', '4' },
+        prepend_args = { '--tab-width', '2' },
       },
       shfmt = {
-        prepend_args = { '-i', '4' },
+        prepend_args = { '-i', '2' },
       },
     },
 
