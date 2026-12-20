@@ -20,17 +20,21 @@ return {
             return
           end
 
-          -- Commented out as ruff somehow able to lints along with ty
+          -- [ Commented out as ruff somehow able to lints along with ty ]
           --
           -- Prevent ruff in parameter hints, it only lints/format.
           -- if client.name == 'ruff' then
           --   client.server_capabilities.hoverProvider = false
           -- end
 
+          -- [ Commented out as LSP semantics highlighting correctly display now ]
+          --
           -- Prevent LSPs to overrides python tree-sitter semantic highlighting
-          if client.name == 'ty' or client.name == 'pyright' or client.name == 'basedpyright' then
-            client.server_capabilities.semanticTokensProvider = nil
-          end
+          -- Disabled so LSP semantic tokens can color imported symbols accurately.
+          -- Re-enable this block if LSP semantic colors override too much TS highlighting.
+          -- if client.name == 'ty' or client.name == 'pyright' or client.name == 'basedpyright' then
+          --   client.server_capabilities.semanticTokensProvider = nil
+          -- end
         end,
       })
 
