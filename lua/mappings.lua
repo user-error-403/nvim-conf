@@ -5,6 +5,7 @@ vim.g.maplocalleader = ','
 
 -- Commandline Tweak ----------------------------------------------------
 vim.cmd('command! R restart')
+vim.cmd('command! New enew')
 
 -- Moveout of pop-up buffer/terminal/etc --------------------------------
 vim.api.nvim_create_autocmd("CmdwinEnter", {
@@ -89,7 +90,23 @@ map('n', '<C-e>', function()
   end
 end, { desc = 'Toggle file tree' })
 
-map('n', '<A-q>', ':bp | bd #<CR>', { desc = 'Close buffer cleanly', silent = true })
+-- Close buffers with conditions
+map('n', '<A-q>', function()
+  if vim.bo.modified then
+    vim.notify(
+      "Unsaved Changes! fail to close buffer",
+      vim.log.levels.WARN)
+    return
+  end
+
+  if #vim.fn.getbufinfo({ buflisted = 1 }) > 1 then
+    vim.cmd('bp | bd #')
+  else
+    vim.cmd('bd')
+    require('snacks').dashboard({ buf = 0, win = 0 })
+  end
+end, { desc = 'Close buffer cleanly', silent = true })
+
 map('n', '<A-l>', '<Cmd>bnext<CR>', { desc = 'Next buffer' })
 map('n', '<A-j>', '<Cmd>bprev<CR>', { desc = 'Previous buffer' })
 map('n', '<leader>q', ':bp | bd! #<CR>', { desc = 'Force close buffer', silent = true })
