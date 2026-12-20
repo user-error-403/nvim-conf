@@ -9,7 +9,11 @@ return {
         preset = 'super-tab',
         ['<C-k>'] = false,
       },
-
+      cmdline = {
+        keymap = {
+          ['<Tab>'] = { 'select_and_accept', 'show', 'fallback' },
+        },
+      },
       signature = {
         enabled = true,
         trigger = {
@@ -23,11 +27,24 @@ return {
 
       completion = {
         documentation = { auto_show = false },
+        accept = {
+          auto_brackets = {
+            kind_resolution = {
+              blocked_filetypes = { 'pi-chat-prompt' }, }
+          },
+        },
       },
 
       sources = {
         default = { 'lsp', 'path', 'snippets', 'buffer' },
+        per_filetype = {
+          ['pi-chat-prompt'] = { 'pi' },
+        },
         providers = {
+          pi = {
+            name = 'Pi',
+            module = 'pi.completion.blink',
+          },
           buffer = {
             score_offset = 100, -- buffer objects first
           },

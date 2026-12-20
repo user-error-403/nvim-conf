@@ -4,12 +4,12 @@ return {
   keys = {
     { '<leader>ff', function() Snacks.picker.files() end,       desc = 'Find files' },
     { '<leader>fg', function() Snacks.picker.grep() end,        desc = 'Live grep' },
-    { '<leader>fw', function() Snacks.picker.grep_word() end,   mode = { 'n', 'x' },        desc = 'Grep word under cursor' },
+    { '<leader>fw', function() Snacks.picker.grep_word() end,   mode = { 'n', 'x' },  desc = 'Grep word under cursor' },
     { '<leader>fb', function() Snacks.picker.buffers() end,     desc = 'Buffers' },
     { '<leader>fh', function() Snacks.picker.help() end,        desc = 'Help tags' },
-    { '<leader>fo', function() Snacks.picker.recent() end,      desc = 'Recent files' },
+    { '<leader>fr', function() Snacks.picker.recent() end,      desc = 'Recent files' },
     { '<leader>fd', function() Snacks.picker.diagnostics() end, desc = 'Diagnostics' },
-    { '<leader>fr', function() Snacks.picker.resume() end,      desc = 'Resume last search' },
+    { '<leader>fl', function() Snacks.picker.resume() end,      desc = 'Last search' },
   },
   opts = {
     indent = {

@@ -45,5 +45,17 @@ return {
         miniclue.gen_clues.windows(),
       },
     })
+
+    -- Enable <leader> in pi.nvim buffers
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = { "pi-chat-prompt", "pi-chat-history", "pi-chat-attachments" },
+      callback = function(args)
+        vim.schedule(function()
+          if vim.api.nvim_buf_is_valid(args.buf) then
+            miniclue.ensure_buf_triggers(args.buf)
+          end
+        end)
+      end,
+    })
   end,
 }

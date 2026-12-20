@@ -3,6 +3,9 @@ local map = vim.keymap.set
 vim.g.mapleader = ','
 vim.g.maplocalleader = ','
 
+-- Commandline Tweak ----------------------------------------------------
+vim.cmd('command! R restart')
+
 -- Moveout of pop-up buffer/terminal/etc --------------------------------
 vim.api.nvim_create_autocmd("CmdwinEnter", {
   callback = function()
@@ -29,6 +32,8 @@ map("n", "gi", "<C-i>", { desc = "Jump forward" })
 map('n', '<C-/>', 'gcc', { desc = 'Toggle comment line', remap = true })
 map("n", "<Tab>", ">>", { desc = "Indent selection" })
 map("n", "<S-Tab>", "<<", { desc = "Unindent selection" })
+map("n", "<A-f>", "za", { desc = "Toggle fold" })
+
 
 
 -- NORMAL MODE: EDITING ---------------------------------------------------
@@ -66,6 +71,11 @@ map('n', '<Esc>', '<Cmd>nohlsearch<CR>', { desc = 'Clear search highlight', sile
 map('n', '<leader>w', function() Snacks.picker.diagnostics() end, { desc = 'Workspace Diagnostics' })
 
 
+-- Toggle inlay hints
+map("n", "gh", function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
+end, { desc = "Inlay hints (LSP)" })
+
 -- NORMAL MODE: SPLITS, BUFFERS, EXPLORER ------------------------------------
 -- Focus nvim-tree (open if closed)
 map('n', 'ge', function()
@@ -86,8 +96,8 @@ map('n', '<leader>q', ':bp | bd! #<CR>', { desc = 'Force close buffer', silent =
 map('n', '<leader>v', '<C-w>v', { desc = 'Vertical split' })
 map('n', '<leader>s', '<C-w>s', { desc = 'Horizontal split' })
 map('n', '<leader>c', '<C-w>c', { desc = 'Close split' })
-map('n', '<leader>l', '<C-w>w', { desc = 'Focus next split' })
-map('n', '<leader>j', '<C-w>W', { desc = 'Focus previous split' })
+map('n', '<leader>l', '<C-w>l', { desc = 'Focus right split' })
+map('n', '<leader>j', '<C-w>h', { desc = 'Focus left split' })
 
 -- VISUAL MODE --------------------------------------------------------------
 map('x', 'i', 'k', { desc = 'Select up' })
@@ -95,6 +105,7 @@ map('x', 'k', 'j', { desc = 'Select down' })
 map('x', 'j', 'h', { desc = 'Select left' })
 map('x', 'f', 'w', { desc = 'Select word right' })
 map('x', 'a', '^', { desc = 'Select to line start' })
+map('x', 'A', '0', { desc = 'Select to start of line' })
 map('x', 'E', 'g_', { desc = 'Select to line end' })
 map('x', 'g', 'gg', { desc = 'Select to buffer start' })
 map("x", "<Tab>", ">gv", { desc = "Indent selection" })
@@ -107,6 +118,8 @@ map('x', '/', 'y/<C-R>"', { desc = 'Search selected text' })
 map('x', '<C-/>', 'gc', { desc = 'Toggle comment selection', remap = true })
 map('x', 'wl', 'u', { desc = 'Lowercase section' })
 map('x', 'wu', 'U', { desc = 'Uppercase selection' })
+map("v", "<A-f>", "zf", { desc = "Create fold" })
+
 
 -- Wrap the selection in a pair (visual mode): lua/mappings/surround.lua
 require('mappings.surround').setup()
