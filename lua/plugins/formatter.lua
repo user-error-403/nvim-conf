@@ -23,7 +23,7 @@ return {
       json = { 'prettier' },
       jsonc = { 'prettier' },
       yaml = { 'prettier' },
-      markdown = { 'prettier' },
+      markdown = { 'prettier_md' },
 
       -- Shell
       sh = { 'shfmt' },
@@ -35,10 +35,13 @@ return {
     },
 
     -- Fixed formatter args
-    -- Indentation - 4 spaces
     formatters = {
       prettier = {
         prepend_args = { '--tab-width', '2' },
+      },
+      prettier_md = {
+        inherit = 'prettier',
+        prepend_args = { '--tab-width', '2', '--print-width', '80', '--prose-wrap', 'always' }
       },
       shfmt = {
         prepend_args = { '-i', '2' },
