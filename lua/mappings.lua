@@ -135,8 +135,13 @@ map('x', '/', 'y/<C-R>"', { desc = 'Search selected text' })
 map('x', '<C-/>', 'gc', { desc = 'Toggle comment selection', remap = true })
 map('x', 'wl', 'u', { desc = 'Lowercase section' })
 map('x', 'wu', 'U', { desc = 'Uppercase selection' })
-map("v", "<A-f>", "zf", { desc = "Create fold" })
-
+map('x', "wi'", "i'", { desc = "Select inside ''" })
+map('x', 'wi"', 'i"', { desc = 'Select inside ""' })
+map('x', "wi`", "i`", { desc = "Select inside ``" })
+map('x', "wa'", "a'", { desc = "Select inside ''" })
+map('x', 'wa"', 'a"', { desc = 'Select inside ""' })
+map('x', "wa`", "a`", { desc = "Select inside ``" })
+map("x", "<A-f>", "zf", { desc = "Create fold" })
 
 -- Wrap the selection in a pair (visual mode): lua/mappings/surround.lua
 require('mappings.surround').setup()
@@ -164,9 +169,11 @@ map('x', '*',
     vim.cmd('set hlsearch')
   end, { desc = 'highlight selection, stay on it' })
 
--- add one cursor and move to the next match. q toggles, ctrl-l clears all.
+-- add one cursor and move to the next match. Q toggles, ctrl-l clears all.
 map('n', '<C-n>', 'Qn', { desc = 'add cursor at next match' })
-
+map('n', 'Q', 'Q', { desc = 'place/remove multicursor at cursor' })
+map('n', 'qm', 'q=', { desc = 'toggle multicursor sync (follow)' })
+map('n', 'qa', 'zq*', { desc = "Add cursors to all word occurrences" })
 
 -- UNBIND KEYBINDS -----------------------------------------------------
 -- Unbind suspend

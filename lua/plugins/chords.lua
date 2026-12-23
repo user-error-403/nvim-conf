@@ -43,6 +43,10 @@ return {
         -- Enhance built-in prefixes with descriptions
         g_clues(),
         miniclue.gen_clues.windows(),
+        { mode = "x",          keys = "wa",        desc = "Around quotes" },
+        { mode = "x",          keys = "wi",        desc = "Inside quotes" },
+        { mode = { "n", "x" }, keys = "<Leader>f", desc = "File Picker" },
+        { mode = { "n", "x" }, keys = "<Leader>g", desc = "Git diff" },
       },
     })
   end,
